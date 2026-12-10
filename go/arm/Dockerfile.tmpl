@@ -4,12 +4,15 @@ ARG TAG_EXTENSION=''
 FROM --platform=linux/amd64 ${REPOSITORY}/golang-crossbuild:${VERSION}-base${TAG_EXTENSION} AS stage-amd64
 
 {{- if eq .DEBIAN_VERSION "12" }}
-# Debian 12 security updates are not published for every cross architecture
-# (bookworm-security covers amd64, arm64, armhf, i386 and ppc64el only), and
+# Debian 12 security updates are not available for every cross architecture
+# (bookworm-security only builds amd64, arm64, armhf, i386 and ppc64el, and
+# sources-debian12.list only enables it for amd64, i386 and armhf), and
 # Multi-Arch: same packages must have identical versions across architectures.
-# Pin these to bookworm main so native and target versions match. These only
-# update with a bookworm point release; the last one was 12.15 (July 2026).
-RUN printf 'Package: libpcre2-8-0 libselinux1 liblzma5 libssl3 libc6 libc-bin libc6-dev libc-dev-bin\nPin: release n=bookworm\nPin-Priority: 1001\n' \
+# Pin every package to bookworm main so native and target versions match. The
+# base image installs many security-updated libraries (glibc, zlib, zstd, expat,
+# ...), so pinning them one by one keeps breaking. Pinned packages only update
+# with a bookworm point release; the last one was 12.15 (July 2026).
+RUN printf 'Package: *\nPin: release n=bookworm\nPin-Priority: 1001\n' \
         > /etc/apt/preferences.d/crossbuild-multiarch \
     && apt-get -o Acquire::Check-Valid-Until=false update \
     && apt-get upgrade -y --allow-downgrades --no-install-recommends
@@ -63,12 +66,15 @@ ARG TAG_EXTENSION=''
 FROM --platform=linux/arm64 ${REPOSITORY}/golang-crossbuild:${VERSION}-base${TAG_EXTENSION} AS stage-arm64
 
 {{- if eq .DEBIAN_VERSION "12" }}
-# Debian 12 security updates are not published for every cross architecture
-# (bookworm-security covers amd64, arm64, armhf, i386 and ppc64el only), and
+# Debian 12 security updates are not available for every cross architecture
+# (bookworm-security only builds amd64, arm64, armhf, i386 and ppc64el, and
+# sources-debian12.list only enables it for amd64, i386 and armhf), and
 # Multi-Arch: same packages must have identical versions across architectures.
-# Pin these to bookworm main so native and target versions match. These only
-# update with a bookworm point release; the last one was 12.15 (July 2026).
-RUN printf 'Package: libpcre2-8-0 libselinux1 liblzma5 libssl3 libc6 libc-bin libc6-dev libc-dev-bin\nPin: release n=bookworm\nPin-Priority: 1001\n' \
+# Pin every package to bookworm main so native and target versions match. The
+# base image installs many security-updated libraries (glibc, zlib, zstd, expat,
+# ...), so pinning them one by one keeps breaking. Pinned packages only update
+# with a bookworm point release; the last one was 12.15 (July 2026).
+RUN printf 'Package: *\nPin: release n=bookworm\nPin-Priority: 1001\n' \
         > /etc/apt/preferences.d/crossbuild-multiarch \
     && apt-get -o Acquire::Check-Valid-Until=false update \
     && apt-get upgrade -y --allow-downgrades --no-install-recommends
