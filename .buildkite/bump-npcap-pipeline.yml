@@ -2,7 +2,7 @@
 
 env:
   IMAGE_UBUNTU_X86_64: "family/platform-ingest-eng-prod-base-ubuntu-2204"
-  INSTANCE_TYPE_X86_64: "n2-standard-4"
+  INSTANCE_TYPE_X86_64: "n4d-standard-4"
   UPDATECLI_CONFIG: ".buildkite/updatecli.d/bump-npcap.yml"
   UPDATECLI_VALUES: ".buildkite/updatecli.d/values.d/scm.yml"
 
@@ -47,8 +47,9 @@ steps:
     command: ".buildkite/scripts/bump-npcap.sh"
     agents:
       provider: "gcp"
+      diskType: "hyperdisk-balanced"
       image: "${IMAGE_UBUNTU_X86_64}"
-      instanceType: "${INSTANCE_TYPE_X86_64}"
+      machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
       - *gcp_oidc_plugin
       - *npcap_username_plugin
@@ -61,8 +62,9 @@ steps:
     command: ".buildkite/scripts/run-updatecli.sh ${UPDATECLI_CONFIG} --values ${UPDATECLI_VALUES}"
     agents:
       provider: "gcp"
+      diskType: "hyperdisk-balanced"
       image: "${IMAGE_UBUNTU_X86_64}"
-      instanceType: "${INSTANCE_TYPE_X86_64}"
+      machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
       - *vault_github_token_plugin
 
@@ -75,8 +77,9 @@ steps:
     command: ".buildkite/scripts/bump-npcap-backports.sh"
     agents:
       provider: "gcp"
+      diskType: "hyperdisk-balanced"
       image: "${IMAGE_UBUNTU_X86_64}"
-      instanceType: "${INSTANCE_TYPE_X86_64}"
+      machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
       - *vault_github_token_plugin
       - *docker_elastic_login_plugin
@@ -88,8 +91,9 @@ steps:
     command: ".buildkite/scripts/test-npcap-lib.sh"
     agents:
       provider: "gcp"
+      diskType: "hyperdisk-balanced"
       image: "${IMAGE_UBUNTU_X86_64}"
-      instanceType: "${INSTANCE_TYPE_X86_64}"
+      machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
       - *vault_github_token_plugin
       - *docker_elastic_login_plugin
