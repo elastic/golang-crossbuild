@@ -104,7 +104,7 @@ steps:
           provider: "gcp"
           image: "${IMAGE_UBUNTU_X86_64}"
           diskType: "hyperdisk-balanced"
-          instanceType: "${INSTANCE_TYPE_X86_64}"
+          machineType: "${INSTANCE_TYPE_X86_64}"
         plugins:
           - *gcp_oidc_plugin
           - *docker_elastic_login_plugin
@@ -177,7 +177,7 @@ steps:
           provider: "gcp"
           image: "${IMAGE_UBUNTU_X86_64}"
           diskType: "hyperdisk-balanced"
-          instanceType: "${INSTANCE_TYPE_X86_64}"
+          machineType: "${INSTANCE_TYPE_X86_64}"
         plugins:
           - *gcp_oidc_plugin
           - *docker_elastic_login_plugin
@@ -251,4 +251,4 @@ steps:
           provider: "gcp"
           image: "${IMAGE_UBUNTU_X86_64}"
           diskType: "hyperdisk-balanced"
-          instanceType: "${INSTANCE_TYPE_X86_64}"
+          machineType: "${INSTANCE_TYPE_X86_64}"

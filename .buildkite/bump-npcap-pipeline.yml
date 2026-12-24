@@ -49,7 +49,7 @@ steps:
       provider: "gcp"
       diskType: "hyperdisk-balanced"
       image: "${IMAGE_UBUNTU_X86_64}"
-      instanceType: "${INSTANCE_TYPE_X86_64}"
+      machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
       - *gcp_oidc_plugin
       - *npcap_username_plugin
@@ -64,7 +64,7 @@ steps:
       provider: "gcp"
       diskType: "hyperdisk-balanced"
       image: "${IMAGE_UBUNTU_X86_64}"
-      instanceType: "${INSTANCE_TYPE_X86_64}"
+      machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
       - *vault_github_token_plugin
 
@@ -78,7 +78,7 @@ steps:
     agents:
       provider: "gcp"
       image: "${IMAGE_UBUNTU_X86_64}"
-      instanceType: "${INSTANCE_TYPE_X86_64}"
+      machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
       - *vault_github_token_plugin
       - *docker_elastic_login_plugin
@@ -91,7 +91,7 @@ steps:
     agents:
       provider: "gcp"
       image: "${IMAGE_UBUNTU_X86_64}"
-      instanceType: "${INSTANCE_TYPE_X86_64}"
+      machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
       - *vault_github_token_plugin
       - *docker_elastic_login_plugin
