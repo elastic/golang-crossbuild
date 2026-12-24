@@ -77,6 +77,7 @@ steps:
     command: ".buildkite/scripts/bump-npcap-backports.sh"
     agents:
       provider: "gcp"
+      diskType: "hyperdisk-balanced"
       image: "${IMAGE_UBUNTU_X86_64}"
       machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
@@ -90,6 +91,7 @@ steps:
     command: ".buildkite/scripts/test-npcap-lib.sh"
     agents:
       provider: "gcp"
+      diskType: "hyperdisk-balanced"
       image: "${IMAGE_UBUNTU_X86_64}"
       machineType: "${INSTANCE_TYPE_X86_64}"
     plugins:
